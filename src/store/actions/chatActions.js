@@ -4,22 +4,26 @@ import {
   setLoading,
   addMessage,
   setHistory,
+  setMessages,
 } from "../slices/chatSlice";
 
-export const askQuestion =
-  (payload) => async (dispatch) => {
+export const sendMessage =
+  ({ question, documentId }) =>
+  async (dispatch) => {
     dispatch(setLoading(true));
 
     try {
       dispatch(
         addMessage({
           role: "user",
-          content: payload.question,
+          content: question,
         })
       );
 
-      const res =
-        await chatApi.ask(payload);
+      const res = await chatApi.ask({
+        question,
+        documentId,
+      });
 
       dispatch(
         addMessage({

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 import { useDispatch, useSelector } from "react-redux";
 
@@ -13,6 +14,7 @@ import {
 
 function Chat() {
   const dispatch = useDispatch();
+  const location = useLocation();
 
   const {
     messages,
@@ -21,13 +23,19 @@ function Chat() {
     (state) => state.chat
   );
 
+  const documentId =
+    location.state?.document?._id;
+
   useEffect(() => {
     dispatch(loadHistory());
   }, [dispatch]);
 
   const handleSend = (message) => {
     dispatch(
-      sendMessage(message)
+      sendMessage({
+        question: message,
+        documentId,
+      })
     );
   };
 

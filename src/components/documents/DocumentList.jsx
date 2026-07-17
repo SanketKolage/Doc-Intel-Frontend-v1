@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useEffect } from "react";
 import { animateCards } from "../../utils/animation";
 import { fetchDocuments } from "../../store/actions/documentActions";
 import SkeletonCard from "../ui/SkeletonCard";
@@ -8,9 +7,9 @@ import DocumentCard from "./DocumentCard";
 import EmptyDocuments from "./EmptyDocuments";
 
 const DocumentList = ({
-    onOpen,
-    onDelete,
-    search,
+  onOpen,
+  onDelete,
+  search,
 }) => {
   const dispatch = useDispatch();
 
@@ -22,9 +21,16 @@ const DocumentList = ({
       animateCards();
     }
   }, [documents]);
+
   useEffect(() => {
     dispatch(fetchDocuments());
   }, [dispatch]);
+
+  const filteredDocuments = documents.filter((doc) =>
+    doc.filename
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
 
   if (loading) {
     return (
@@ -36,18 +42,10 @@ const DocumentList = ({
     );
   }
 
+  if (!filteredDocuments.length) {
+    return <EmptyDocuments />;
+  }
 
-if (!filteredDocuments.length) {
-  return <EmptyDocuments />;
-}
-  const filteredDocuments =
-    documents.filter((doc)=>
-        doc.filename
-        .toLowerCase()
-        .includes(
-            search.toLowerCase()
-        )
-    );
   return (
     <div className="row g-4">
       {filteredDocuments.map((doc) => (

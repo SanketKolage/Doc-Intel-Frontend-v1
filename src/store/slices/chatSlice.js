@@ -20,6 +20,10 @@ const slice = createSlice({
       state.history = action.payload;
     },
 
+    setMessages(state, action) {
+      state.messages = action.payload;
+    },
+
     addMessage(state, action) {
       state.messages.push(
         action.payload
@@ -35,6 +39,7 @@ const slice = createSlice({
 export const {
   setLoading,
   setHistory,
+  setMessages,
   addMessage,
   clearMessages,
 } = slice.actions;
