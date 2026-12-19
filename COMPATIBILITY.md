@@ -1,0 +1,3 @@
+# Legacy frontend compatibility audit
+
+This repository builds but is not the selected client for the current Doc-Intel-Backend. Its src/api/chatApi.js calls /query and /query/history; src/api/documentApi.js calls /documents/upload. The backend instead exposes POST /api/chat (SSE), /api/conversations and POST /api/documents. It also lacks a matching resume/study endpoint set. The later TypeScript Doc-Intel-Frontend matches the current API and is the upgrade target. No legacy application code was changed. Preserve this repository as a reference unless a migration is intentionally requested. Live deployment mapping has not been verified.
